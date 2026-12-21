@@ -1,0 +1,234 @@
+{
+  "brand": {
+    "name": "Petit Pas",
+    "tagline": "Un petit pas pour aujourd'hui, une grande santé pour demain"
+  },
+  "nav": {
+    "home": "Accueil",
+    "features": "Fonctionnalités",
+    "benefits": "Avantages",
+    "login": "Connexion",
+    "register": "Créer un compte",
+    "logout": "Déconnexion",
+    "how": "Comment ça marche",
+    "faq": "FAQ",
+    "menu": "Ouvrir le menu",
+    "close": "Fermer le menu"
+  },
+  "hero": {
+    "title": "Un petit pas pour aujourd'hui, une grande santé pour demain",
+    "text": "Petit Pas accompagne les mamans au quotidien : hygiène, allaitement, alimentation, habillement, sommeil, vaccins et conseils adaptés à l'âge de votre bébé.",
+    "cta": "Commencer maintenant"
+  },
+  "features": {
+    "hygiene": "Hygiène",
+    "breastfeeding": "Allaitement",
+    "feeding": "Alimentation",
+    "clothing": "Habillement",
+    "sleep": "Couchage",
+    "vaccines": "Vaccination",
+    "advice": "Conseils personnalisés"
+  },
+  "auth": {
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "remember": "Se souvenir de moi",
+    "forgot": "Mot de passe oublié ?",
+    "submitRegister": "S'inscrire",
+    "submitLogin": "Se connecter",
+    "haveAccount": "Déjà un compte ?",
+    "noAccount": "Pas encore de compte ?",
+    "registerTitle": "Créer un compte",
+    "loginTitle": "Se connecter",
+    "errors": {
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "passwordWeak": "Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.",
+      "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
+      "required": "Ce champ est obligatoire.",
+      "emailTaken": "Un compte existe déjà avec cette adresse e-mail.",
+      "invalidCredentials": "E-mail ou mot de passe incorrect.",
+      "resetCodeInvalid": "Code incorrect ou expiré. Vérifiez le code reçu par e-mail.",
+      "resetCodeAttemptsExceeded": "Trop de tentatives. Demandez un nouveau code."
+    },
+    "tagline": "Grandir en douceur",
+    "heroTitle": "Chaque instant compte",
+    "heroText": "Un petit cocon pour accompagner les grandes aventures de bébé.",
+    "heroAlt": "Illustration d'une maman qui serre son bébé dans ses bras",
+    "mascotAlt": "Ours en peluche BabyCare",
+    "tabLogin": "Connexion",
+    "tabRegister": "Inscription",
+    "tabsLabel": "Connexion ou inscription",
+    "loginSubtitle": "Connectez-vous pour continuer",
+    "registerSubtitle": "Créez votre espace et profitez de l'aventure.",
+    "or": "ou",
+    "loading": "Chargement...",
+    "language": "Langue",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "socialWith": "Continuer avec {provider}",
+    "forgotTitle": "Mot de passe oublié ?",
+    "forgotSubtitle": "Saisissez votre adresse e-mail. Si elle est associée à un compte, nous vous enverrons un code à 6 chiffres.",
+    "forgotSubmit": "Envoyer le code",
+    "forgotSentTitle": "Vérifiez votre boîte e-mail",
+    "forgotSentText": "Si un compte est associé à cette adresse, un code de vérification vous a été envoyé. Il est valable 10 minutes.",
+    "forgotSentHint": "Pensez aussi à vérifier vos courriers indésirables.",
+    "forgotContinue": "Saisir le code",
+    "backToLogin": "Retour à la connexion",
+    "resetTitle": "Réinitialiser le mot de passe",
+    "resetSubtitle": "Saisissez l'adresse e-mail et le code reçu, puis choisissez un nouveau mot de passe.",
+    "resetCode": "Code de vérification à 6 chiffres",
+    "noCode": "Vous n'avez pas reçu de code ?",
+    "requestNewCode": "En demander un autre",
+    "resetSubmit": "Enregistrer le mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "confirmNewPassword": "Confirmer le nouveau mot de passe",
+    "resetDoneTitle": "Mot de passe modifié",
+    "resetDoneText": "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter."
+  },
+  "dashboard": {
+    "hello": "Bonjour",
+    "babyAge": "{name} a {age}",
+    "overview": "Voici un aperçu du suivi de votre bébé.",
+    "navigation": "Navigation",
+    "dashboardLink": "Tableau de bord",
+    "modules": "Les modules",
+    "modulesDescription": "Tout le suivi de bébé, réuni au même endroit.",
+    "babyProfile": "Profil de bébé",
+    "addBabyProfile": "Ajouter le profil de bébé",
+    "editBabyProfile": "Modifier le profil",
+    "babyNickname": "Tarbija",
+    "babyEmpty": "Les informations de bébé apparaîtront ici une fois son profil ajouté.",
+    "birthDate": "Date de naissance",
+    "gender": "Sexe",
+    "genderBoy": "Garçon",
+    "genderGirl": "Fille",
+    "available": "Disponible",
+    "comingSoon": "Bientôt",
+    "moduleComingSoon": "Ce module sera bientôt disponible. Retrouvez ici un espace dédié pour accompagner bébé, pas à pas.",
+    "notifications": "Notifications",
+    "notificationsPreview": "Les rappels et alertes de Petit Pas apparaîtront ici dès qu’ils seront disponibles.",
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "language": "Langue",
+    "openSidebar": "Ouvrir la navigation",
+    "closeSidebar": "Fermer la navigation",
+    "collapseSidebar": "Réduire la navigation",
+    "expandSidebar": "Développer la navigation"
+  },
+  "babyProfileForm": {
+    "eyebrow": "Mon espace bébé",
+    "title": "Profil de bébé",
+    "description": "Ajoutez les informations de votre bébé. Son âge sera calculé automatiquement et affiché sur votre tableau de bord.",
+    "back": "Retour au tableau de bord",
+    "name": "Prénom de bébé",
+    "namePlaceholder": "Ex. Lina",
+    "nickname": "Petit surnom",
+    "nicknamePlaceholder": "Ex. Tarbija",
+    "birthDate": "Date de naissance",
+    "gender": "Sexe du bébé",
+    "selectGender": "Choisissez une option",
+    "genderGirl": "Fille",
+    "genderBoy": "Garçon",
+    "save": "Enregistrer le profil",
+    "saving": "Enregistrement…",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "nameTooLong": "Le prénom ne peut pas dépasser 80 caractères.",
+      "nicknameTooLong": "Le surnom ne peut pas dépasser 80 caractères.",
+      "invalidDate": "Saisissez une date valide.",
+      "birthDateFuture": "La date de naissance ne peut pas être dans le futur.",
+      "genderInvalid": "Choisissez le sexe du bébé."
+    }
+  },
+  "age": {
+    "days": "{count, plural, one {# jour} other {# jours}}",
+    "weeks": "{count, plural, one {# semaine} other {# semaines}}",
+    "months": "{count} mois",
+    "years": "{count, plural, one {# an} other {# ans}}"
+  },
+  "hygiene": {
+    "title": "Hygiène",
+    "clothing": "Vêtements"
+  },
+  "common": {
+    "back": "Retour",
+    "save": "Enregistrer"
+  },
+  "home": {
+    "learn": "En savoir plus",
+    "lovedBy": "Pensé pour les mamans, pas à pas",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "discover": "Découvrir",
+    "featuresTitle": "Tout pour accompagner bébé",
+    "featuresText": "Des conseils et des outils pour chaque moment du développement de votre enfant.",
+    "featureComingSoon": "Bientôt disponible",
+    "ctaTitle": "Chaque petit pas est une grande victoire.",
+    "ctaText": "Un espace pensé pour accompagner les premiers moments de votre bébé.",
+    "how": {
+      "title": "Comment ça marche",
+      "text": "Trois étapes simples pour démarrer.",
+      "s1": {
+        "title": "Créez votre compte",
+        "text": "Inscrivez-vous avec votre adresse e-mail en quelques secondes."
+      },
+      "s2": {
+        "title": "Ajoutez votre bébé",
+        "text": "Indiquez son prénom, sa date de naissance et son sexe : son âge est calculé automatiquement."
+      },
+      "s3": {
+        "title": "Suivez, pas à pas",
+        "text": "Les contenus affichés s'adaptent à l'âge de votre bébé."
+      }
+    },
+    "benefits": {
+      "title": "Pourquoi Petit Pas",
+      "text": "Pensé pour vous simplifier le quotidien.",
+      "b1": {
+        "title": "Adapté à votre bébé",
+        "text": "Les conseils s'ajustent selon l'âge et le sexe de votre bébé."
+      },
+      "b2": {
+        "title": "En français et en arabe",
+        "text": "Toute l'interface s'adapte, y compris le sens de lecture de droite à gauche."
+      },
+      "b3": {
+        "title": "Des rappels utiles",
+        "text": "Gardez en tête les prochaines échéances et vos rendez-vous."
+      },
+      "b4": {
+        "title": "Simple sur téléphone",
+        "text": "Une navigation claire et de grands boutons, pensés pour le mobile."
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "q1": "Comment les conseils sont-ils choisis ?",
+      "a1": "Petit Pas calcule l'âge de votre bébé à partir de sa date de naissance, puis affiche les contenus qui correspondent à son âge et à son sexe.",
+      "q2": "Puis-je utiliser l'application en arabe ?",
+      "a2": "Oui. Vous pouvez passer du français à l'arabe à tout moment, avec une mise en page adaptée de droite à gauche.",
+      "q3": "Mes notes sont-elles privées ?",
+      "a3": "Oui. Chaque note est liée à votre compte et visible uniquement par vous."
+    }
+  },
+  "featureText": {
+    "hygiene": "Bain, change, soins et vêtements.",
+    "breastfeeding": "Allaitement maternel ou artificiel, avec suivi.",
+    "feeding": "Les repas de bébé, étape par étape.",
+    "clothing": "Choisir les vêtements de bébé et l'habiller en douceur.",
+    "sleep": "Découvrez les repères essentiels pour un sommeil sûr et apaisé.",
+    "vaccines": "Le calendrier et les rappels de vaccination.",
+    "advice": "Des conseils adaptés à l'âge de votre bébé."
+  },
+  "footer": {
+    "explore": "Explorer",
+    "account": "Mon compte",
+    "about": "Un espace de suivi pensé pour accompagner les mamans au quotidien.",
+    "disclaimer": "Les informations de Petit Pas ne remplacent pas l'avis d'un professionnel de santé."
+  }
+}

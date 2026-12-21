@@ -1,0 +1,222 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// SQLite en développement. Pour la production, passer à "postgresql".
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    String   @id @default(cuid())
+  firstName             String
+  lastName              String
+  email                 String   @unique
+  passwordHash          String
+  phone                 String?
+  address               String?
+  locale                String   @default("fr")
+  country               String   @default("TN")
+  onboarded             Boolean  @default(false)
+  vaccineEmailReminders Boolean  @default(false)
+  vaccinePushReminders  Boolean  @default(false)
+  createdAt             DateTime @default(now())
+
+  babies                    BabyProfile[]
+  notes                     Note[]
+  appointments              Appointment[]
+  notifications             Notification[]
+  pushSubscriptions         PushSubscription[]
+  vaccineReminderDeliveries VaccineReminderDelivery[]
+  resetTokens               PasswordResetToken[]
+}
+
+// Un compte peut avoir plusieurs bébés (évolution future prévue)
+model BabyProfile {
+  id              String    @id @default(cuid())
+  userId          String
+  name            String
+  nickname        String?
+  birthDate       DateTime
+  sex             String // "boy" | "girl"
+  nextVaccineKey  String?
+  nextVaccineDate DateTime?
+  nextVaccineTime String?
+  createdAt       DateTime  @default(now())
+
+  user                      User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vaccinations              Vaccination[]
+  feedingRecords            FeedingRecord[]
+  breastfeedingRecords      BreastfeedingRecord[]
+  bottleRecords             BottleRecord[]
+  vaccineReminderDeliveries VaccineReminderDelivery[]
+
+  @@index([userId])
+  @@index([nextVaccineDate, nextVaccineKey])
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  userId    String
+  category  String // sleep | feeding | health | behavior | general
+  title     String?
+  body      String
+  noteDate  DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, noteDate])
+}
+
+model Vaccination {
+  id         String    @id @default(cuid())
+  babyId     String
+  vaccineKey String // clé du vaccin dans le calendrier du pays
+  doneAt     DateTime? // date réelle, null = pas encore effectué
+  notes      String?
+
+  baby BabyProfile @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@unique([babyId, vaccineKey])
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VaccineReminderDelivery {
+  id                  String    @id @default(cuid())
+  userId              String
+  babyId              String
+  vaccineKey          String?
+  milestoneAgeMonths  Int
+  dueDate             DateTime
+  appointmentTime     String    @default("09:00")
+  reminderOffsetHours Int       @default(24)
+  emailSentAt         DateTime?
+  pushSentAt          DateTime?
+  emailClaimedAt      DateTime?
+  pushClaimedAt       DateTime?
+  emailError          String?
+  pushError           String?
+  createdAt           DateTime  @default(now())
+
+  user User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  baby BabyProfile @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@unique([babyId, vaccineKey, dueDate, appointmentTime, reminderOffsetHours])
+  @@index([dueDate, emailSentAt, pushSentAt])
+}
+
+model FeedingRecord {
+  id       String      @id @default(cuid())
+  babyId   String
+  foodKey  String
+  fedAt    DateTime
+  reaction String?
+  baby     BabyProfile @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@index([babyId, fedAt])
+}
+
+model BreastfeedingRecord {
+  id        String      @id @default(cuid())
+  babyId    String
+  startedAt DateTime
+  minutes   Int
+  side      String? // left | right | null
+  baby      BabyProfile @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@index([babyId, startedAt])
+}
+
+model BottleRecord {
+  id       String      @id @default(cuid())
+  babyId   String
+  givenAt  DateTime
+  amountMl Int
+  milkType String
+  remarks  String?
+  baby     BabyProfile @relation(fields: [babyId], references: [id], onDelete: Cascade)
+
+  @@index([babyId, givenAt])
+}
+
+model Appointment {
+  id           String   @id @default(cuid())
+  userId       String
+  date         DateTime
+  type         String
+  professional String?
+  notes        String?
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}
+
+model Notification {
+  id         String    @id @default(cuid())
+  userId     String
+  kind       String // vaccine | appointment | tip
+  messageKey String
+  dueAt      DateTime?
+  readAt     DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  attempts  Int       @default(0)
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// Contenus éditoriaux (conseils, hygiène) : même schéma que les fichiers src/data.
+// Utilisé quand on passera des fichiers à la base de données.
+model AdviceContent {
+  id        String  @id @default(cuid())
+  module    String
+  topic     String
+  locale    String
+  minMonths Int     @default(0)
+  maxMonths Int?
+  sex       String  @default("all")
+  payload   String // JSON des blocs de contenu
+  source    String?
+
+  @@index([module, topic, locale])
+}
+
+model HygieneContent {
+  id        String  @id @default(cuid())
+  topic     String
+  locale    String
+  minMonths Int     @default(0)
+  maxMonths Int?
+  sex       String  @default("all")
+  payload   String
+  source    String?
+
+  @@index([topic, locale])
+}

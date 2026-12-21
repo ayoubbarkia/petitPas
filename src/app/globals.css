@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@keyframes module-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes module-enter {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes sleep-image-zoom {
+  0% { opacity: 0; transform: perspective(1200px) rotateX(9deg) rotateY(-8deg) scale(0.76); }
+  70% { opacity: 1; transform: perspective(1200px) rotateX(-1deg) rotateY(1deg) scale(1.03); }
+  100% { opacity: 1; transform: perspective(1200px) rotateX(0) rotateY(0) scale(1); }
+}
+
+.module-image-float { animation: module-float 5s ease-in-out infinite; }
+.module-image-enter { animation: module-enter 450ms ease-out both; }
+.sleep-position-preview { transform-style: preserve-3d; transition: transform 300ms ease; }
+.sleep-image-zoom { animation: sleep-image-zoom 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.sleep-image-trigger:hover .sleep-position-preview,
+.sleep-image-trigger:focus-visible .sleep-position-preview {
+  transform: perspective(900px) rotateX(3deg) rotateY(-3deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-image-float, .module-image-enter, .sleep-image-zoom { animation: none; }
+  .sleep-position-preview { transition: none; }
+}
+
+body {
+  @apply bg-creme text-base leading-relaxed text-encre antialiased;
+}
+
+/* Police arabe pour la version RTL */
+[dir="rtl"] body, [dir="rtl"] .font-serif { font-family: var(--font-arabe), system-ui, sans-serif; }
+
+@layer components {
+  .carte { @apply rounded-carte bg-white p-5 shadow-doux; }
+  .champ {
+    @apply w-full rounded-xl border border-encre/15 bg-white px-4 py-3 text-base
+           focus:border-sapin focus:outline-none focus:ring-2 focus:ring-sapin/30;
+  }
+  .bouton {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full bg-sapin px-7 py-3
+           font-semibold text-white transition hover:bg-sapin-dark
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre;
+  }
+  .erreur { @apply mt-1 text-sm text-red-700; }
+}
