@@ -10,7 +10,7 @@ const secret = () => {
 };
 
 export async function createSession(userId: string, remember: boolean) {
-  const maxAge = remember ? 60 * 60 * 24 * 30 : 60 * 60 * 8;
+  const maxAge = remember ? 60 * 60 * 24 * 30 : 60 * 60 * 24 * 5;
   const token = await new SignJWT({ sub: userId })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
@@ -21,7 +21,7 @@ export async function createSession(userId: string, remember: boolean) {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: remember ? maxAge : undefined,
+    maxAge,
   });
 }
 

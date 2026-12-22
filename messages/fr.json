@@ -37,7 +37,7 @@
     "confirmPassword": "Confirmer le mot de passe",
     "show": "Afficher",
     "hide": "Masquer",
-    "remember": "Se souvenir de moi",
+    "remember": "Se souvenir de moi (30 jours)",
     "forgot": "Mot de passe oublié ?",
     "submitRegister": "S'inscrire",
     "submitLogin": "Se connecter",

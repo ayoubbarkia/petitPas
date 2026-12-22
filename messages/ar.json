@@ -37,7 +37,7 @@
     "confirmPassword": "تأكيد كلمة المرور",
     "show": "إظهار",
     "hide": "إخفاء",
-    "remember": "تذكرني",
+    "remember": "تذكرني (30 يومًا)",
     "forgot": "هل نسيت كلمة المرور؟",
     "submitRegister": "إنشاء الحساب",
     "submitLogin": "تسجيل الدخول",

@@ -43,7 +43,7 @@ Les contenus de santé sont informatifs : ils ne remplacent pas l’avis d’un 
 | Interface | Tailwind CSS, Lucide, Framer Motion |
 | Internationalisation | next-intl (français, arabe et RTL) |
 | Données | PostgreSQL, Prisma |
-| Authentification | Sessions sécurisées par cookie HTTP-only |
+| Authentification | Sessions sécurisées par cookie HTTP-only (5 jours par défaut, 30 jours avec « Se souvenir de moi ») |
 | Notifications | Nodemailer, Web Push |
 
 ## Prérequis
